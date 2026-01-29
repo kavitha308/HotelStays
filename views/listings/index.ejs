@@ -1,0 +1,215 @@
+  <% layout("/layouts/boilerplate") %> 
+  <style>
+   #filters{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+   }
+   .filter{
+    text-align: center;
+    margin-right: 2rem;
+    opacity: 0.7;
+   }
+
+   .filter-form {
+  margin-right: 0.4rem;
+  margin-left: auto;
+  margin-top: 2rem;
+}
+
+
+   .filter:hover{
+    opacity:1;
+    cursor:pointer;
+   }
+
+   .filter p{
+    font-size: 0.8rem;
+   }
+
+   .tax-info{
+      display: none;
+   }
+
+   .tax-toggle{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3.25rem;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    margin-left: 3rem;
+    display: flex;
+    align-items: center;
+   }
+   .filter-form button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button {
+  all: unset; /* Resets button styles */
+  cursor: pointer; /* Maintains the pointer behavior */
+  display: inline-block; /* Ensures proper layout */
+}
+
+
+  </style>
+  <body> 
+    <!-- <h3>All Listings</h3> -->
+
+    <div id="filters">
+      <form action="/listings/filter/trending" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/rooms" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/mountains" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/castles" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/cities" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Iconic Cities</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/pools" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Pools</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/camping" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Camping</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/farms" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-cow"></i></div>
+            <p>Farms</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/arctic" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/domes" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-igloo"></i></div>
+            <p>Domes</p>
+          </div>
+        </button>
+      </form>
+    
+      <form action="/listings/filter/boats" class="filter-form" method="get">
+        <button type="submit">
+          <div class="filter">
+            <div><i class="fa-solid fa-ship"></i></div>
+            <p>Boats</p>
+          </div>
+        </button>
+      </form>
+      <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            role="switch"
+            id="flexSwitchCheckDefault"
+          />
+          <label class="form-check-label" for="flexSwitchCheckDefault"
+            >Display total after taxes</label
+          >
+        </div>
+      </div>
+    </div>
+
+
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+      <% for(let listing of allListings) { %>
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="card col listing-card" >
+          <img src="<%= listing.image.url %>" class="card-img-top" alt="Listing_image" style="height:20rem">
+         <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b><br>
+              <%=listing.type%>
+              <br>
+              <% if (listing.price !== null && listing.price !== undefined) { %>
+                   &#8377;<%= listing.price.toLocaleString("en-IN") %> / night  &nbsp;&nbsp;<i class="tax-info">+18% GST</i>
+              <% } else { %>
+                     Price not available
+              <% } %>
+            </p>
+          </div>
+        </div>
+      </a>
+        <% } %>
+      </div>
+   
+  </body>
+
+
+  <script>
+    let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+
+taxSwitch.addEventListener("click", () => {
+  let taxInfo = document.getElementsByClassName("tax-info");
+
+  for (let info of taxInfo) {  
+    if (info.style.display === "none" || info.style.display === "") {
+      info.style.display = "inline"; 
+    } else {
+      info.style.display = "none"; 
+    }
+  }
+});
+  </script>
